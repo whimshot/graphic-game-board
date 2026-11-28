@@ -72,7 +72,8 @@ typedef enum
 {
     CHECKERS = 0,
     CHESS = 1,
-    REVERSI = 2
+    REVERSI = 2,
+    BATTLESHIP = 3
 } BoardType;
 
 extern int selector_r;
