@@ -154,6 +154,18 @@ int selected_piece = 0;
 int selected_square_row = 0;
 int selected_square_col = 0;
 
+typedef enum
+{
+    PLAIN,
+    KING
+} CheckerType;
+
+struct Checker
+{
+    CheckerType type;
+    uint16_t color;
+};
+
 // Game state
 // create the board array
 // static uint8_t board[BOARD_SIZE][BOARD_SIZE];
