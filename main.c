@@ -14,6 +14,7 @@
 #include "pico/bootrom.h"
 
 #include "graphic-game-board.h"
+#include "screenshot/lcdshot.h"
 
 int main()
 {
@@ -33,6 +34,8 @@ int main()
     // Options for boardtype are
     //      CHECKERS
     //      REVERSI
+
+    const char *board_name = BOARD_NAMES[CHECKERS];
     init_board(&board, CHECKERS);
     render_board(&board);
 
@@ -83,6 +86,11 @@ int main()
             {
                 move_selector(selector_r, selector_c - 1);
             }
+            break;
+
+        case KEY_F4:
+            char saved[80];
+            lcd_screenshot(board_name, saved, sizeof saved);
             break;
 
         case KEY_F5:
