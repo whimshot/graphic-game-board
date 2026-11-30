@@ -47,9 +47,7 @@ int main()
         switch (key)
         {
         // Exit the application when Escape or Q/q is pressed
-        case KEY_ESC:
-        case 'Q':
-        case 'q':
+        case KEY_F1:
             picocalc_shell_exit();
             break;
 
@@ -87,7 +85,7 @@ int main()
             }
             break;
 
-        case KEY_DEL:
+        case KEY_F5:
             reset_usb_boot(0, 0);
             break;
 
