@@ -22,6 +22,8 @@
 #include "drivers/picocalc.h"
 #include "drivers/southbridge.h"
 
+#include "screenshot/lcdshot.h"
+
 // --- Constants / Macros ---
 
 // Board layout constants (8x8 grid of 36x36 px cells = 288x288 px)
@@ -61,20 +63,26 @@ extern const uint16_t black_disc[SPRITE_SIZE * SPRITE_SIZE];
 
 typedef enum
 {
-    EMPTY = 0, // square is empty
-    WHITE = 1, // white piece
-    BLACK = 2, // blac piece
-    RED = 3,   // red checker
-    BLUE = 4   // blue checker
+    EMPTY, // square is empty
+    WHITE, // white piece
+    BLACK, // blac piece
+    RED,   // red checker
+    BLUE   // blue checker
 } GridSquareStates;
 
 typedef enum
 {
-    CHECKERS = 0,
-    CHESS = 1,
-    REVERSI = 2,
-    BATTLESHIP = 3
+    CHECKERS,
+    CHESS,
+    REVERSI,
+    BATTLESHIP
 } BoardType;
+
+static const char *const BOARD_NAMES[] = {
+    [CHECKERS] = "CHECKERS",
+    [CHESS] = "CHESS",
+    [REVERSI] = "REVERSI",
+    [BATTLESHIP] = "BATTLESHIP"};
 
 extern int selector_r;
 extern int selector_c;
