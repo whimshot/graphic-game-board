@@ -37,37 +37,6 @@ typedef enum
     GAMEBOARD_COUNT // total number of colors defined always keep this last in the enum
 } GameBoardColors;
 
-// GameBoardColors gameboard_colors[] = {
-//     GAMEBOARD_WHITE,
-//     GAMEBOARD_RED,
-//     GAMEBOARD_GREEN,
-//     GAMEBOARD_BLUE,
-//     GAMEBOARD_CYAN,
-//     GAMEBOARD_MAGENTA,
-//     GAMEBOARD_YELLOW,
-//     GAMEBOARD_ORANGE,
-//     GAMEBOARD_PURPLE,
-//     GAMEBOARD_PINK,
-//     GAMEBOARD_BROWN,
-//     GAMEBOARD_GRAY,
-//     GAMEBOARD_LIGHT_GRAY,
-//     GAMEBOARD_DARK_GRAY,
-//     GAMEBOARD_CHARCOAL,
-//     GAMEBOARD_LIGHT_BLUE,
-//     GAMEBOARD_DARK_BLUE,
-//     GAMEBOARD_ROYAL_BLUE,
-//     GAMEBOARD_CLASSIC_BLUE,
-//     GAMEBOARD_LIGHT_GREEN,
-//     GAMEBOARD_DARK_GREEN,
-//     GAMEBOARD_LIGHT_RED,
-//     GAMEBOARD_DARK_RED,
-//     GAMEBOARD_CLASSIC_RED,
-//     GAMEBOARD_LIGHT_YELLOW,
-//     GAMEBOARD_DARK_YELLOW,
-//     GAMEBOARD_CREAM,
-//     GAMEBOARD_LIGHT_BLACK
-// };
-
 static const char *const gameboard_color_names[] = {
     [GAMEBOARD_WHITE] = "WHITE", // white reversi pieces
     [GAMEBOARD_RED] = "RED",
