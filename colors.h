@@ -34,38 +34,8 @@ typedef enum
     GAMEBOARD_DARK_YELLOW = RGB565(204, 204, 0),
     GAMEBOARD_CREAM = RGB565(255, 253, 208), // light squares for checkers are cream
     GAMEBOARD_LIGHT_BLACK = RGB565(10, 10, 10),    // black reversi pieces
-    GAMEBOARD_COUNT // total number of colors defined always keep this last in the enum
+    GAMEBOARD_COLOR_COUNT // total number of colors defined always keep this last in the enum
 } GameBoardColors;
 
-static const char *const gameboard_color_names[] = {
-    [GAMEBOARD_WHITE] = "WHITE", // white reversi pieces
-    [GAMEBOARD_RED] = "RED",
-    [GAMEBOARD_GREEN] = "GREEN",
-    [GAMEBOARD_BLUE] = "BLUE",
-    [GAMEBOARD_CYAN] = "CYAN",
-    [GAMEBOARD_MAGENTA] = "MAGENTA",
-    [GAMEBOARD_YELLOW] = "YELLOW",
-    [GAMEBOARD_ORANGE] = "ORANGE",
-    [GAMEBOARD_PURPLE] = "PURPLE",
-    [GAMEBOARD_PINK] = "PINK",
-    [GAMEBOARD_BROWN] = "BROWN",
-    [GAMEBOARD_GRAY] = "GRAY",
-    [GAMEBOARD_LIGHT_GRAY] = "LIGHT GRAY",
-    [GAMEBOARD_DARK_GRAY] = "DARK GRAY",
-    [GAMEBOARD_CHARCOAL] = "CHARCOAL",
-    [GAMEBOARD_LIGHT_BLUE] = "LIGHT BLUE",
-    [GAMEBOARD_DARK_BLUE] = "DARK BLUE",
-    [GAMEBOARD_ROYAL_BLUE] = "ROYAL BLUE",
-    [GAMEBOARD_CLASSIC_BLUE] = "CLASSIC BLUE", // blue checkers
-    [GAMEBOARD_LIGHT_GREEN] = "LIGHT GREEN",
-    [GAMEBOARD_DARK_GREEN] = "DARK GREEN",
-    [GAMEBOARD_LIGHT_RED] = "LIGHT RED",
-    [GAMEBOARD_DARK_RED] = "DARK RED",
-    [GAMEBOARD_CLASSIC_RED] = "CLASSIC RED", // red checkers
-    [GAMEBOARD_LIGHT_YELLOW] = "LIGHT YELLOW",
-    [GAMEBOARD_DARK_YELLOW] = "DARK YELLOW",
-    [GAMEBOARD_CREAM] = "CREAM", // light squares for checkers are cream
-    [GAMEBOARD_LIGHT_BLACK] = "LIGHT BLACK" // black reversi pieces
-};
-
+extern const GameBoardColors GAMEBOARD_COLORS[GAMEBOARD_COLOR_COUNT];
 #endif // COLORS_H
