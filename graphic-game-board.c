@@ -2,6 +2,7 @@
 #include "colors.h"
 #include "checkerboard.h"
 #include "reversiboard.h"
+#include "battleshipboard.h"
 
 volatile bool user_interrupt = false;
 
@@ -206,6 +207,8 @@ void render_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE])
         draw_reversi_board(b);
     else if (board_type == CHECKERS)
         draw_checkers_board(b);
+    else if (board_type == BATTLESHIP_BOARD)
+        draw_battleship_board();
 }
 
 void redraw_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE])

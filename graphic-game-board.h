@@ -66,7 +66,7 @@ typedef enum
 typedef enum
 {
     NONE,       // no board selected
-    BATTLESHIP, // battleship board
+    BATTLESHIP_BOARD, // battleship board
     CHECKERS,   // checkers board
     CHESS,      // chess board
     REVERSI,    // reversi board
@@ -74,7 +74,7 @@ typedef enum
 
 static const char *const BOARD_NAMES[] = {
     [NONE] = "None",
-    [BATTLESHIP] = "Battleship",
+    [BATTLESHIP_BOARD] = "Battleship",
     [CHECKERS] = "Checkers",
     [CHESS] = "Chess",
     [REVERSI] = "Reversi",

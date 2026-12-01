@@ -61,7 +61,7 @@ add_executable(graphic-game-board
         graphic-game-board.h
         colors.c
         colors.h
-        battleship.c
+        battleshipboard.c
         checkerboard.c
         checkerboard.h
         reversiboard.c

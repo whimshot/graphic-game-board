@@ -6,10 +6,6 @@
 #include "pico/stdlib.h"
 #include "pico/bootrom.h"
 
-#if PICO_RP2350
-#include "third_party/picocalc-shell/picocalc_shell.h"
-#endif
-
 #include "drivers/display.h"
 #include "drivers/font.h"
 #include "drivers/keyboard.h"
@@ -18,12 +14,7 @@
 #include "drivers/picocalc.h"
 #include "drivers/southbridge.h"
 
-// Screenshot support is only available on RP2350 builds.
-#if PICO_RP2350
-#include "lcdshot.h"
-#endif
-
-// volatile bool user_interrupt = false;
+#include "battleshipboard.h"
 
 #define RGB565(r, g, b) ((((r) & 0xF8) << 8) | (((g) & 0xFC) << 3) | ((b) >> 3))
 
@@ -37,50 +28,6 @@
 
 const int status_panel_column = 1;
 const int status_panel_row = 12;
-
-typedef enum
-{
-    NOBOAT,
-    CARRIER,
-    BATTLESHIP,
-    CRUISER,
-    SUBMARINE,
-    DESTROYER
-} ShipType;
-
-typedef enum
-{
-    VERTICAL,
-    HORIZONTAL
-} ShipOrientation;
-
-typedef enum
-{
-    AFLOAT,
-    SUNK
-} ShipStatus;
-
-struct Ship
-{
-    /* data */
-    char name[16];
-    int damage;
-    int size;
-    ShipOrientation orientation;
-    ShipStatus status;
-    ShipType type;
-    uint16_t color;
-};
-
-struct MenuItem
-{
-    char key[8];
-    char description[24];
-};
-
-// Define 'Row10' as an array of 10 integers
-typedef int Row10[10];
-
 // Now the function clearly returns a pointer to 'Row3'
 Row10 *create_matrix(int rows)
 {
@@ -233,7 +180,7 @@ void status_grid(void)
 
 void status_panel(void)
 {
-    int row = status_panel_row;
+    int row = 12;
     lcd_set_bold(true);
     lcd_set_underscore(true);
     lcd_putstr(status_panel_column, row, "Status");
@@ -271,54 +218,27 @@ int draw_ship(int ship, int orientation, int row, int column)
 {
 }
 
-// int main()
-// {
-//     /*
-//         Setup the Pico, PicoCalc, screen, and keyboard
-//     */
-//     stdio_init_all();
-//     picocalc_init();
+int draw_battleship_board()
+{
+    lcd_enable_cursor(false);
+    lcd_set_font(&font_5x10);
 
-//     sb_write_keyboard_backlight(255);
-//     sb_write_lcd_backlight(255);
+    /*
+        Create the grids needed to store
+            - the opponent's ships
+            - the opponent's shots
+            - the player's ships
+            - the player's shots
+    */
 
-//     lcd_enable_cursor(false);
-//     lcd_set_font(&font_5x10);
+    Row10 *opponent_ships = create_matrix(10);
+    Row10 *opponent_shots = create_matrix(10);
+    Row10 *player_ships = create_matrix(10);
+    Row10 *player_shots = create_matrix(10);
 
-//     /*
-//         Create the grids needed to store
-//             - the opponent's ships
-//             - the opponent's shots
-//             - the player's ships
-//             - the player's shots
-//     */
+    status_grid();
+    main_grid();
 
-//     Row10 *opponent_ships = create_matrix(10);
-//     Row10 *opponent_shots = create_matrix(10);
-//     Row10 *player_ships = create_matrix(10);
-//     Row10 *player_shots = create_matrix(10);
-
-//     status_grid();
-//     main_grid();
-
-//     status_panel();
-//     main_panel();
-
-//     while (true)
-//     {
-//         uint8_t key = (uint8_t)keyboard_get_key(); // Wait for and read the next key press
-//         switch (key)
-//         {
-//         case KEY_F1:
-//             picocalc_shell_exit();
-//             break;
-//         case KEY_F4:
-//             char saved[80];
-//             lcd_screenshot(PICO_PROGRAM_NAME, saved, sizeof saved);
-//             break;
-//         case KEY_F5:
-//             reset_usb_boot(0, 0);
-//             break;
-//         }
-//     }
-// }
+    status_panel();
+    main_panel();
+}
