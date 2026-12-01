@@ -13,10 +13,13 @@
  * - F5: Reset the PicoCalc to BOOTSELECT mode.
  */
 
+#include <stdio.h>
+#include <stdlib.h>
 #include "pico/bootrom.h"
 
 #include "graphic-game-board.h"
 #include "screenshot/lcdshot.h"
+#include "colors.h"
 
 const int MENU_COUNT = sizeof(BOARD_NAMES) / sizeof(BOARD_NAMES[0]); // Number of board types available
 

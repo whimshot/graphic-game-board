@@ -59,6 +59,12 @@ target_include_directories(fatfs PUBLIC ${FATFS_DIR})
 add_executable(graphic-game-board 
         graphic-game-board.c
         graphic-game-board.h
+        colors.c
+        colors.h
+        checkerboard.c
+        checkerboard.h
+        reversiboard.c
+        reversiboard.h
         main.c
         drivers/audio.c
         drivers/audio.h
@@ -85,12 +91,10 @@ add_executable(graphic-game-board
         drivers/southbridge.h
         screenshot/lcdshot.c
         screenshot/lcdshot.h
-        colors.c
-        colors.h
 )
 
 pico_set_program_name(graphic-game-board "graphic-game-board")
-pico_set_program_version(graphic-game-board "v1.0.4")
+pico_set_program_version(graphic-game-board "v1.0.5")
 
 # Generate PIO header
 pico_generate_pio_header(graphic-game-board ${CMAKE_CURRENT_LIST_DIR}/drivers/audio.pio)

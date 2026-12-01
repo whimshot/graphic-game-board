@@ -4,8 +4,6 @@
 
 // --- Includes ---
 
-#include <stdio.h>
-#include <string.h>
 #include <stdint.h>
 
 #include "pico/stdlib.h"
@@ -22,9 +20,6 @@
 #include "drivers/picocalc.h"
 #include "drivers/southbridge.h"
 
-#include "screenshot/lcdshot.h"
-
-#include "colors.h"
 
 // --- Constants / Macros ---
 
@@ -99,9 +94,6 @@ void draw_selector(int new_r, int new_c);
 void move_selector(int new_r, int new_c);
 void render_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE]);
 void redraw_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE]);
-void draw_checkers_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE]);
-void init_checkers_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE]);
-void init_reversi_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE]);
 void select_square(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE], int r, int c);
 void remove_piece(int r, int c);
 
