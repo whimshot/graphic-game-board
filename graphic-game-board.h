@@ -78,11 +78,11 @@ typedef enum
 } BoardType;
 
 static const char *const BOARD_NAMES[] = {
-    [NONE] = "NONE",
-    [BATTLESHIP] = "BATTLESHIP",
-    [CHECKERS] = "CHECKERS",
-    [CHESS] = "CHESS",
-    [REVERSI] = "REVERSI",
+    [NONE] = "None",
+    [BATTLESHIP] = "Battleship",
+    [CHECKERS] = "Checkers",
+    [CHESS] = "Chess",
+    [REVERSI] = "Reversi",
 };
 
 extern int selector_r;
