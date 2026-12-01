@@ -24,6 +24,8 @@
 
 #include "screenshot/lcdshot.h"
 
+#include "colors.h"
+
 // --- Constants / Macros ---
 
 // Board layout constants (8x8 grid of 36x36 px cells = 288x288 px)
@@ -36,49 +38,63 @@
 #define OFFSET_PX ((SCREEN_PX - BOARD_PX) / 2) - 1 // 16px margin left, right, top, and bottom
 #define SPRITE_SIZE 34
 
-// RGB565 Color Helper
-#define RGB565(r, g, b) ((((r) & 0xF8) << 8) | (((g) & 0xFC) << 3) | ((b) >> 3))
+// // RGB565 Color Helper
+// #define RGB565(r, g, b) ((((r) & 0xF8) << 8) | (((g) & 0xFC) << 3) | ((b) >> 3))
 
-#define COLOR_SELECTOR RGB565(251, 0, 251) // move selection box
+// #define COLOR_MAGENTA RGB565(255, 0, 255) // move selection box
 
-// Reversi (Othello) board and piece colors
-#define COLOR_GREEN RGB565(0, 128, 0)     // felt color
-#define COLOR_BLACK RGB565(10, 10, 10)    // black pieces
-#define COLOR_WHITE RGB565(224, 224, 224) // white pieces
+// // Reversi (Othello) board and piece colors
+// #define COLOR_GREEN RGB565(0, 100, 0)     // felt color
+// #define COLOR_BLACK RGB565(10, 10, 10)    // black pieces
+// #define COLOR_WHITE RGB565(224, 224, 224) // white pieces
 
-// Draughts or Checkers square and piece colors
-// Checkers also uses COLOR_GREEN
-#define COLOR_CREAM RGB565(255, 253, 208) // light squares are cream
-#define COLOR_BLUE RGB565(0, 36, 192)     // dark pieces are charcoal
-#define COLOR_RED RGB565(192, 36, 0)      // light pieces are classic red
+// // Draughts or Checkers square and piece colors
+// // Checkers also uses COLOR_GREEN
+// #define COLOR_CREAM RGB565(255, 253, 208) // light squares are cream
+// #define COLOR_BLUE RGB565(0, 36, 192)     // dark pieces are blue
+// #define COLOR_RED RGB565(192, 36, 0)      // light pieces are classic red
 
-#define START_POSITION_ROW 2
-#define START_POSITION_COLUMN 3
+/*
+   Initial starting positions for the selection box on the board.
+   The selection box is used to select a square on the board for placing a piece.
+*/
+/* Reversi */
+#define REVERSI_START_ROW 2
+#define REVERSI_START_COLUMN 2
+
+/* Checkers */
+#define CHECKERS_START_ROW 4
+#define CHECKERS_START_COLUMN 3
 
 // --- typedefs and declarations ---
 
 extern const uint16_t white_disc[SPRITE_SIZE * SPRITE_SIZE];
 extern const uint16_t black_disc[SPRITE_SIZE * SPRITE_SIZE];
+extern const uint16_t red_checker[SPRITE_SIZE * SPRITE_SIZE];
+extern const uint16_t blue_checker[SPRITE_SIZE * SPRITE_SIZE];
+
 // grid square states
 
 typedef enum
 {
     EMPTY, // square is empty
     WHITE, // white piece
-    BLACK, // blac piece
+    BLACK, // black piece
     RED,   // red checker
     BLUE   // blue checker
 } GridSquareStates;
 
 typedef enum
 {
-    CHECKERS,
-    CHESS,
-    REVERSI,
-    BATTLESHIP
+    NONE,      // no board selected
+    CHECKERS,  // checkers board
+    REVERSI,   // reversi board
+    CHESS,     // chess board
+    BATTLESHIP // battleship board
 } BoardType;
 
 static const char *const BOARD_NAMES[] = {
+    [NONE] = "NONE",
     [CHECKERS] = "CHECKERS",
     [CHESS] = "CHESS",
     [REVERSI] = "REVERSI",
