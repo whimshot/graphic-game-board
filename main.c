@@ -1,14 +1,16 @@
 /**
  * @file main.c
- * @brief Main entry point and input loop for a two-player board game on PicoCalc.
+ * @brief Deomonstrates the different board types available in the library.
  *
  * Summary:
  * Initializes the PicoCalc display, backlights, and initial board state, then
  * runs a blocking keyboard loop to handle game actions:
  * - Arrow Keys: Move the selection cursor within board boundaries.
- * - Return / Enter: Place the active player's disc (alternating white and black)
+ * - Return / Enter: Select the highlighted square to place a piece (if valid).
  *   at the current cursor position.
- * - Escape / Q / q: Exit back to the PicoCalc shell.
+ * - F1: Exit back to the PicoCalc shell.
+ * - F4: Capture a screenshot of the current board and save it to the SD card.
+ * - F5: Reset the PicoCalc to BOOTSELECT mode.
  */
 
 #include "pico/bootrom.h"
@@ -62,7 +64,7 @@ int main()
 
     BoardType board_type = NONE; // Default to no board selected
     draw_menu(0);                // Draw the initial menu with the first item selected
-    int item_selected = 0;          // Track the currently selected menu item
+    int item_selected = 0;       // Track the currently selected menu item
     while (board_type == NONE)   // Loop until a valid board type is selected
     {
         uint8_t key = (uint8_t)keyboard_get_key(); // Wait for and read the next key press
@@ -79,17 +81,17 @@ int main()
         case KEY_RETURN:
         case KEY_ENTER:
             board_type = (BoardType)item_selected; // Set the selected board type
-            break; // Exit the loop to proceed with the selected board type
+            break;                                 // Exit the loop to proceed with the selected board type
         }
     }
     /*
         Set up the initial game board and game state
-        
+
         void init_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE], int board_type);
-        
+
         Working options for boardtype are
             CHECKERS
-            REVERSI    
+            REVERSI
     */
     const char *board_name = BOARD_NAMES[board_type];
     init_board(&board, board_type);
