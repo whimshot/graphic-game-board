@@ -27,7 +27,9 @@ void draw_menu(int selected)
 {
     // \033[H moves cursor to top-left (home); \033[?25l hides the blinking cursor
     printf("\033[H\033[?25l");
-    printf("\r\n\r\n");
+    lcd_set_underscore(true);
+    printf("%-40s\n\n","Game Board Demonstrations");
+    lcd_set_underscore(false);
 
     for (int i = 0; i < MENU_COUNT; i++)
     {
