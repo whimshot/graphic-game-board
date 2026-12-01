@@ -16,68 +16,7 @@
 #include "graphic-game-board.h"
 #include "screenshot/lcdshot.h"
 
-enum MenuColors
-{
-    MENU_WHITE = RGB565(255, 255, 255),
-    MENU_RED = RGB565(255, 0, 0),
-    MENU_GREEN = RGB565(0, 255, 0),
-    MENU_BLUE = RGB565(0, 0, 255),
-    MENU_CYAN = RGB565(0, 255, 255),
-    MENU_MAGENTA = RGB565(255, 0, 255),
-    MENU_YELLOW = RGB565(255, 255, 0),
-    MENU_ORANGE = RGB565(255, 165, 0),
-    MENU_PURPLE = RGB565(128, 0, 128),
-    MENU_PINK = RGB565(255, 192, 203),
-    MENU_BROWN = RGB565(165, 42, 42),
-    MENU_GRAY = RGB565(128, 128, 128),
-    MENU_LIGHT_GRAY = RGB565(211, 211, 211),
-    MENU_DARK_GRAY = RGB565(169, 169, 169),
-    MENU_LIGHT_BLUE = RGB565(173, 216, 230),
-    MENU_DARK_BLUE = RGB565(0, 0, 139),
-    MENU_LIGHT_GREEN = RGB565(144, 238, 144),
-    MENU_DARK_GREEN = RGB565(0, 100, 0),
-    MENU_LIGHT_RED = RGB565(255, 182, 193),
-    MENU_DARK_RED = RGB565(139, 0, 0),
-    MENU_LIGHT_YELLOW = RGB565(255, 255, 224),
-    MENU_DARK_YELLOW = RGB565(204, 204, 0),
-    MENU_CREAM = RGB565(255, 253, 208), // light squares are cream
-    MENU_ROYAL_BLUE = RGB565(65, 105, 225),
-    MENU_CHARCOAL = RGB565(54, 69, 79),
-    MENU_CLASSIC_RED = RGB565(192, 36, 0), // red checkers
-    MENU_CLASSIC_BLUE = RGB565(0, 36, 192) // blue checkers
-};
-
-// Menu definition
-const char *menu_items[] = {
-    "None",
-    "Checkers",
-    "Reversi"};
-const int MENU_COUNT = sizeof(menu_items) / sizeof(menu_items[0]);
-
-enum MenuColors menu_colors[] = {
-    MENU_WHITE,
-    MENU_RED,
-    MENU_GREEN,
-    MENU_BLUE,
-    MENU_CYAN,
-    MENU_MAGENTA,
-    MENU_YELLOW,
-    MENU_ORANGE,
-    MENU_PURPLE,
-    MENU_PINK,
-    MENU_BROWN,
-    MENU_GRAY,
-    MENU_LIGHT_GRAY,
-    MENU_DARK_GRAY,
-    MENU_LIGHT_BLUE,
-    MENU_DARK_BLUE,
-    MENU_LIGHT_GREEN,
-    MENU_DARK_GREEN,
-    MENU_LIGHT_RED,
-    MENU_DARK_RED,
-    MENU_LIGHT_YELLOW,
-    MENU_DARK_YELLOW
-};
+const int MENU_COUNT = sizeof(BOARD_NAMES) / sizeof(BOARD_NAMES[0]); // Number of board types available
 
 bool pause = true; // pause after completing an action
 
@@ -92,17 +31,17 @@ void draw_menu(int selected)
     {
         if (i == selected)
         {
-            lcd_set_foreground(menu_colors[i]);
+            lcd_set_foreground(GAMEBOARD_COLORS[i]); // Set foreground color for the selected item
             lcd_set_reverse(true);
-            printf("%-16s\r\n", menu_items[i]);
+            printf("%-16s\r\n", BOARD_NAMES[i]);
             lcd_set_reverse(false); // Reset to normal colors after printing the selected item
         }
         else
         {
-            lcd_set_foreground(menu_colors[i]);
-            printf("%-16s\r\n", menu_items[i]);
+            lcd_set_foreground(GAMEBOARD_COLORS[i]);
+            printf("%-16s\r\n", BOARD_NAMES[i]);
         }
-        lcd_set_foreground(MENU_WHITE); // Reset foreground color to white for subsequent text
+        lcd_set_foreground(GAMEBOARD_WHITE); // Reset foreground color to white for subsequent text
     }
 
     printf("\r\nUp, Down & Enter to select an option\n");
@@ -143,15 +82,15 @@ int main()
             break; // Exit the loop to proceed with the selected board type
         }
     }
-    // Set up the initial game board and game state
-    //
-    // void init_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE], int board_type);
-    //
-    // Options for boardtype are
-    //      CHECKERS
-    //      REVERSI
-
-    //lcd_clear_screen(); // Clear the display before rendering the board
+    /*
+        Set up the initial game board and game state
+        
+        void init_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE], int board_type);
+        
+        Working options for boardtype are
+            CHECKERS
+            REVERSI    
+    */
     const char *board_name = BOARD_NAMES[board_type];
     init_board(&board, board_type);
     render_board(&board);

@@ -38,22 +38,6 @@
 #define OFFSET_PX ((SCREEN_PX - BOARD_PX) / 2) - 1 // 16px margin left, right, top, and bottom
 #define SPRITE_SIZE 34
 
-// // RGB565 Color Helper
-// #define RGB565(r, g, b) ((((r) & 0xF8) << 8) | (((g) & 0xFC) << 3) | ((b) >> 3))
-
-// #define COLOR_MAGENTA RGB565(255, 0, 255) // move selection box
-
-// // Reversi (Othello) board and piece colors
-// #define COLOR_GREEN RGB565(0, 100, 0)     // felt color
-// #define COLOR_BLACK RGB565(10, 10, 10)    // black pieces
-// #define COLOR_WHITE RGB565(224, 224, 224) // white pieces
-
-// // Draughts or Checkers square and piece colors
-// // Checkers also uses COLOR_GREEN
-// #define COLOR_CREAM RGB565(255, 253, 208) // light squares are cream
-// #define COLOR_BLUE RGB565(0, 36, 192)     // dark pieces are blue
-// #define COLOR_RED RGB565(192, 36, 0)      // light pieces are classic red
-
 /*
    Initial starting positions for the selection box on the board.
    The selection box is used to select a square on the board for placing a piece.
@@ -86,19 +70,20 @@ typedef enum
 
 typedef enum
 {
-    NONE,      // no board selected
-    CHECKERS,  // checkers board
-    REVERSI,   // reversi board
-    CHESS,     // chess board
-    BATTLESHIP // battleship board
+    NONE,       // no board selected
+    BATTLESHIP, // battleship board
+    CHECKERS,   // checkers board
+    CHESS,      // chess board
+    REVERSI,    // reversi board
 } BoardType;
 
 static const char *const BOARD_NAMES[] = {
     [NONE] = "NONE",
+    [BATTLESHIP] = "BATTLESHIP",
     [CHECKERS] = "CHECKERS",
     [CHESS] = "CHESS",
     [REVERSI] = "REVERSI",
-    [BATTLESHIP] = "BATTLESHIP"};
+};
 
 extern int selector_r;
 extern int selector_c;
