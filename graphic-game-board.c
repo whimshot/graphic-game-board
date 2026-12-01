@@ -311,12 +311,12 @@ void erase_selector(uint16_t color)
 
 void draw_selector(int new_r, int new_c)
 {
-    int lx = CELL_SIZE * new_c + OFFSET_PX + 2;        // left selection box bar
-    int rx = CELL_SIZE * (new_c + 1) + OFFSET_PX - 1;  // right selection box bar
-    int ly = CELL_SIZE * new_r + OFFSET_PX + 2;        // top selection box bar
-    int ry = CELL_SIZE * (new_r + 1) + OFFSET_PX - 1;  // bottom selection box bar
-    int l = SPRITE_SIZE;                               // selection box border bar length
-    int w = 1;                                         // selection box border bar width
+    int lx = CELL_SIZE * new_c + OFFSET_PX + 2;           // left selection box bar
+    int rx = CELL_SIZE * (new_c + 1) + OFFSET_PX - 1;     // right selection box bar
+    int ly = CELL_SIZE * new_r + OFFSET_PX + 2;           // top selection box bar
+    int ry = CELL_SIZE * (new_r + 1) + OFFSET_PX - 1;     // bottom selection box bar
+    int l = SPRITE_SIZE;                                  // selection box border bar length
+    int w = 1;                                            // selection box border bar width
     lcd_solid_rectangle(GAMEBOARD_MAGENTA, lx, ly, w, l); // Left
     lcd_solid_rectangle(GAMEBOARD_MAGENTA, lx, ly, l, w); // Top
     lcd_solid_rectangle(GAMEBOARD_MAGENTA, rx, ly, w, l); // Right
@@ -379,6 +379,7 @@ void draw_reversi_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE])
             }
         }
     }
+    move_selector(selector_r, selector_c);
 }
 
 void draw_checkers_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE])
@@ -417,6 +418,7 @@ void draw_checkers_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE])
             }
         }
     }
+    move_selector(selector_r, selector_c);
 }
 
 void render_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE])
@@ -427,8 +429,6 @@ void render_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE])
         draw_reversi_board(b);
     else if (board_type == CHECKERS)
         draw_checkers_board(b);
-
-    move_selector(selector_r, selector_c);
 }
 
 void redraw_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE])
