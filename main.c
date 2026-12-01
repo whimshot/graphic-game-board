@@ -19,7 +19,7 @@
 #include "pico/time.h"
 #include "pico/stdlib.h"
 
-#include "graphic-game-board.h"
+#include "gameboard.h"
 #include "screenshot/lcdshot.h"
 #include "colors.h"
 #include "drivers/audio.h"

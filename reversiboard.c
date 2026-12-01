@@ -1,7 +1,7 @@
 
 #include <string.h>
 #include "colors.h"
-#include "graphic-game-board.h"
+#include "gameboard.h"
 #include "reversiboard.h"
 // --- Sprite Definitions ---
 

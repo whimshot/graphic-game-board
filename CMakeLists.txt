@@ -57,8 +57,8 @@ target_include_directories(fatfs PUBLIC ${FATFS_DIR})
 # Add executable. Default name is the project name, version 0.1
 
 add_executable(graphic-game-board 
-        graphic-game-board.c
-        graphic-game-board.h
+        gameboard.c
+        gameboard.h
         colors.c
         colors.h
         battleshipboard.c

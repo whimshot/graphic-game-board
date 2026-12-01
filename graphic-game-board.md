@@ -20,12 +20,12 @@ A lightweight C graphics template and interactive grid renderer for board games 
 ## Project Structure
 
 * `graphic-game-board.c` — Main application loop, board initialization, rendering routines (`render_board`, `draw_selector`), and keyboard input handling.
-* `graphic-game-board.h` — Header containing board dimensions (`BOARD_SIZE`, `CELL_SIZE`, `BOARD_PX`, `OFFSET_PX`), color definitions (`COLOR_GREEN`, `COLOR_BLACK`, `COLOR_MAGENTA`), piece enums (`EMPTY`, `BLACK`, `WHITE`), sprite arrays (`black_disc`, `white_disc`), and PicoCalc hardware includes.
+* `gameboard.h` — Header containing board dimensions (`BOARD_SIZE`, `CELL_SIZE`, `BOARD_PX`, `OFFSET_PX`), color definitions (`COLOR_GREEN`, `COLOR_BLACK`, `COLOR_MAGENTA`), piece enums (`EMPTY`, `BLACK`, `WHITE`), sprite arrays (`black_disc`, `white_disc`), and PicoCalc hardware includes.
 
 ## Prerequisites & Building
 
 1. **Raspberry Pi Pico SDK:** Ensure `PICO_SDK_PATH` is configured in your environment.
-2. **PicoCalc SDK / Libraries:** Link against the PicoCalc display (`lcd_*`), backlight (`sb_write_*`), and keyboard (`keyboard_get_key`) libraries referenced in `graphic-game-board.h`.
+2. **PicoCalc SDK / Libraries:** Link against the PicoCalc display (`lcd_*`), backlight (`sb_write_*`), and keyboard (`keyboard_get_key`) libraries referenced in `gameboard.h`.
 3. **Compile with CMake:**
 
    ```bash
@@ -38,5 +38,5 @@ A lightweight C graphics template and interactive grid renderer for board games 
 
 ## Customization
 
-* **Change Game Type:** Update `init_board()` to set up starting positions for Checkers, Chess, Tic-Tac-Toe, or custom grid games, and adjust `BOARD_SIZE` in `graphic-game-board.h`.
+* **Change Game Type:** Update `init_board()` to set up starting positions for Checkers, Chess, Tic-Tac-Toe, or custom grid games, and adjust `BOARD_SIZE` in `gameboard.h`.
 * **Add Move Logic:** Implement piece placement, valid-move checks, and turn switching inside the `KEY_RETURN` / `KEY_ENTER` case in `main()`.

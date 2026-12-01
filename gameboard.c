@@ -1,4 +1,4 @@
-#include "graphic-game-board.h"
+#include "gameboard.h"
 #include "colors.h"
 #include "checkerboard.h"
 #include "reversiboard.h"
