@@ -85,6 +85,7 @@ add_executable(graphic-game-board
         drivers/southbridge.h
         screenshot/lcdshot.c
         screenshot/lcdshot.h
+        colors.c
         colors.h
 )
 
