@@ -85,6 +85,7 @@ add_executable(graphic-game-board
         drivers/southbridge.h
         screenshot/lcdshot.c
         screenshot/lcdshot.h
+        colors.h
 )
 
 pico_set_program_name(graphic-game-board "graphic-game-board")
