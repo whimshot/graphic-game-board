@@ -16,10 +16,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "pico/bootrom.h"
+#include "pico/time.h"
+#include "pico/stdlib.h"
 
 #include "graphic-game-board.h"
 #include "screenshot/lcdshot.h"
 #include "colors.h"
+#include "drivers/audio.h"
+#include "music.h"
 
 const int MENU_COUNT = sizeof(BOARD_NAMES) / sizeof(BOARD_NAMES[0]); // Number of board types available
 
@@ -31,7 +35,7 @@ void draw_menu(int selected)
     // \033[H moves cursor to top-left (home); \033[?25l hides the blinking cursor
     printf("\033[H\033[?25l");
     lcd_set_underscore(true);
-    printf("%-40s\n\n","Game Board Demonstrations");
+    printf("%-40s\n\n", "Game Board Demonstrations");
     lcd_set_underscore(false);
 
     for (int i = 0; i < MENU_COUNT; i++)
@@ -40,13 +44,13 @@ void draw_menu(int selected)
         {
             lcd_set_foreground(GAMEBOARD_COLORS[i]); // Set foreground color for the selected item
             lcd_set_reverse(true);
-            printf("%2s%-12s\r\n", "",BOARD_NAMES[i]);
+            printf("%2s%-12s\r\n", "", BOARD_NAMES[i]);
             lcd_set_reverse(false); // Reset to normal colors after printing the selected item
         }
         else
         {
             lcd_set_foreground(GAMEBOARD_COLORS[i]);
-            printf("%2s%-12s\r\n", "",BOARD_NAMES[i]);
+            printf("%2s%-12s\r\n", "", BOARD_NAMES[i]);
         }
         lcd_set_foreground(GAMEBOARD_WHITE); // Reset foreground color to white for subsequent text
     }
@@ -62,6 +66,7 @@ int main()
     // Initialize standard I/O, PicoCalc hardware, and hide the text cursor
     stdio_init_all();
     picocalc_init();
+    audio_init();
     lcd_enable_cursor(false);
 
     // Set both LCD and keyboard backlights to maximum brightness (255)
@@ -92,6 +97,7 @@ int main()
             picocalc_shell_exit();
             break;
         case KEY_F5:
+            audio_play_song_blocking(&why_cant_we_be_friends_song); // Play the "Why Can't We Be Friends?" song before exiting
             reset_usb_boot(0, 0);
             break;
         default:
