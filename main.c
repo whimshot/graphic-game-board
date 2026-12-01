@@ -35,19 +35,20 @@ void draw_menu(int selected)
         {
             lcd_set_foreground(GAMEBOARD_COLORS[i]); // Set foreground color for the selected item
             lcd_set_reverse(true);
-            printf("%-16s\r\n", BOARD_NAMES[i]);
+            printf("%2s%-12s\r\n", "",BOARD_NAMES[i]);
             lcd_set_reverse(false); // Reset to normal colors after printing the selected item
         }
         else
         {
             lcd_set_foreground(GAMEBOARD_COLORS[i]);
-            printf("%-16s\r\n", BOARD_NAMES[i]);
+            printf("%2s%-12s\r\n", "",BOARD_NAMES[i]);
         }
         lcd_set_foreground(GAMEBOARD_WHITE); // Reset foreground color to white for subsequent text
     }
 
-    printf("\r\nUp, Down & Enter to select an option\n");
-    printf("Esc to exit.\r\n");
+    printf("\nUp, Down & Enter to select.\n");
+    printf("F1 to exit.\n");
+    printf("F5 to reset to BOOTSELECT mode.\n");
     fflush(stdout);
 }
 
@@ -82,6 +83,14 @@ int main()
         case KEY_ENTER:
             board_type = (BoardType)item_selected; // Set the selected board type
             break;                                 // Exit the loop to proceed with the selected board type
+        case KEY_F1:
+            picocalc_shell_exit();
+            break;
+        case KEY_F5:
+            reset_usb_boot(0, 0);
+            break;
+        default:
+            break; // Ignore any unmapped keys
         }
     }
     /*
@@ -107,7 +116,6 @@ int main()
 
         switch (key)
         {
-        // Exit the application when Escape or Q/q is pressed
         case KEY_F1:
             picocalc_shell_exit();
             break;
