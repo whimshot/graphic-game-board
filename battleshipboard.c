@@ -48,7 +48,8 @@ const uint16_t SHIP_COLORS[] = {
     BATTLESHIP_COLOR,
     CRUISER_COLOR,
     SUBMARINE_COLOR,
-    DESTROYER_COLOR};
+    DESTROYER_COLOR,
+};
 
 const int SHIP_SIZES[] = {5, 4, 3, 3, 2};
 

@@ -4,7 +4,6 @@
 
 #include <stdint.h>
 #include "gameboard.h"
-#include "colors.h"
 
 void init_reversi_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE]);
 void draw_reversi_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE]);

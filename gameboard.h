@@ -49,6 +49,7 @@
 
 extern const uint16_t white_disc[SPRITE_SIZE * SPRITE_SIZE];
 extern const uint16_t black_disc[SPRITE_SIZE * SPRITE_SIZE];
+
 extern const uint16_t red_checker[SPRITE_SIZE * SPRITE_SIZE];
 extern const uint16_t blue_checker[SPRITE_SIZE * SPRITE_SIZE];
 
