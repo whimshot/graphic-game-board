@@ -112,6 +112,7 @@ target_link_libraries(graphic-game-board
 # Add the standard include files to the build
 target_include_directories(graphic-game-board PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
+        ${CMAKE_CURRENT_LIST_DIR}/drivers
         ${CMAKE_CURRENT_LIST_DIR}/screenshot
         ${CMAKE_CURRENT_LIST_DIR}/third_party/picocalc-shell
 )

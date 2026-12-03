@@ -6,18 +6,18 @@
 #include "pico/stdlib.h"
 #include "pico/bootrom.h"
 
-#include "drivers/display.h"
-#include "drivers/font.h"
-#include "drivers/keyboard.h"
-#include "drivers/lcd.h"
-#include "drivers/onboard_led.h"
-#include "drivers/picocalc.h"
-#include "drivers/southbridge.h"
+#include "display.h"
+#include "font.h"
+#include "keyboard.h"
+#include "lcd.h"
+#include "onboard_led.h"
+#include "picocalc.h"
+#include "southbridge.h"
 
 #include "battleshipboard.h"
 #include "colors.h"
-#include "third_party/picocalc-shell/picocalc_shell.h"
-#include "screenshot/lcdshot.h"
+#include "picocalc_shell.h"
+#include "lcdshot.h"
 
 #define RGB565(r, g, b) ((((r) & 0xF8) << 8) | (((g) & 0xFC) << 3) | ((b) >> 3))
 

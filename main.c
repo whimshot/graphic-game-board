@@ -14,15 +14,22 @@
  */
 
 #include <stdio.h>
-#include <stdlib.h>
 #include "pico/bootrom.h"
 #include "pico/time.h"
 #include "pico/stdlib.h"
 
+/*
+    drivers
+*/
+#include "audio.h"
+
+/*
+    screenshot
+*/
+#include "lcdshot.h"
+
 #include "gameboard.h"
-#include "screenshot/lcdshot.h"
 #include "colors.h"
-#include "drivers/audio.h"
 #include "music.h"
 #include "battleshipboard.h"
 
