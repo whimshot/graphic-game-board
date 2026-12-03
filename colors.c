@@ -1,6 +1,6 @@
 #include "colors.h"
 
-const GameBoardColors GAMEBOARD_COLORS[GAMEBOARD_COLOR_COUNT] = {
+const GameBoardColors GAMEBOARD_COLORS[] = {
     GAMEBOARD_WHITE,
     GAMEBOARD_RED,
     GAMEBOARD_GREEN,
@@ -28,7 +28,8 @@ const GameBoardColors GAMEBOARD_COLORS[GAMEBOARD_COLOR_COUNT] = {
     GAMEBOARD_LIGHT_YELLOW,
     GAMEBOARD_DARK_YELLOW,
     GAMEBOARD_CREAM,
-    GAMEBOARD_LIGHT_BLACK
+    GAMEBOARD_LIGHT_BLACK,
+    GAMEBOARD_BLACK
 };
 
 static const char *const gameboard_color_names[] = {
@@ -59,5 +60,6 @@ static const char *const gameboard_color_names[] = {
     [GAMEBOARD_LIGHT_YELLOW] = "LIGHT YELLOW",
     [GAMEBOARD_DARK_YELLOW] = "DARK YELLOW",
     [GAMEBOARD_CREAM] = "CREAM", // light squares for checkers are cream
-    [GAMEBOARD_LIGHT_BLACK] = "LIGHT BLACK" // black reversi pieces
+    [GAMEBOARD_LIGHT_BLACK] = "LIGHT BLACK", // black reversi pieces
+    [GAMEBOARD_BLACK] = "BLACK"
 };

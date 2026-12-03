@@ -11,7 +11,8 @@ typedef enum
     BATTLESHIP,
     CRUISER,
     SUBMARINE,
-    DESTROYER
+    DESTROYER,
+    SHIP_COUNT
 } ShipType;
 
 typedef enum
@@ -26,17 +27,19 @@ typedef enum
     SUNK
 } ShipStatus;
 
-struct Ship
+typedef struct
 {
     /* data */
     char name[16];
     int damage;
     int size;
+    int row;
+    int column;
     ShipOrientation orientation;
     ShipStatus status;
     ShipType type;
     uint16_t color;
-};
+} Ship;
 
 struct MenuItem
 {
@@ -49,12 +52,15 @@ typedef int Row10[10];
 
 // Now the function clearly returns a pointer to 'Row3'
 Row10 *create_matrix(int rows);
-struct Ship create_ship(ShipType type, ShipOrientation orientation, int color, int size);
+Ship create_ship(ShipType type);
 void main_grid(void);
 void main_panel(void);
 void status_grid(void);
 void status_panel(void);
-int draw_ship(int ship, int orientation, int row, int column);
+void draw_battleship_selector(int row, int column);
+void erase_battleship_selector(int row, int column);
+void move_battleship_selector(int row_delta, int column_delta);
+int draw_big_ship(Ship *ship);
 int draw_battleship_board();
 
 #endif // BATTLESHIP_H

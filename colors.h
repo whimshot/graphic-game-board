@@ -34,8 +34,9 @@ typedef enum
     GAMEBOARD_DARK_YELLOW = RGB565(204, 204, 0),
     GAMEBOARD_CREAM = RGB565(255, 253, 208), // light squares for checkers are cream
     GAMEBOARD_LIGHT_BLACK = RGB565(10, 10, 10),    // black reversi pieces
+    GAMEBOARD_BLACK = RGB565(0, 0, 0),
     GAMEBOARD_COLOR_COUNT // total number of colors defined always keep this last in the enum
 } GameBoardColors;
 
-extern const GameBoardColors GAMEBOARD_COLORS[GAMEBOARD_COLOR_COUNT];
+extern const GameBoardColors GAMEBOARD_COLORS[];
 #endif // COLORS_H

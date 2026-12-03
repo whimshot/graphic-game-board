@@ -24,6 +24,7 @@
 #include "colors.h"
 #include "drivers/audio.h"
 #include "music.h"
+#include "battleshipboard.h"
 
 const int MENU_COUNT = sizeof(BOARD_NAMES) / sizeof(BOARD_NAMES[0]); // Number of board types available
 
@@ -138,28 +139,44 @@ int main()
             break;
 
         case KEY_UP:
-            if (selector_r > 0)
+            if (board_type == BATTLESHIP_BOARD)
+            {   
+                move_battleship_selector(-1, 0);
+            }
+            else if (selector_r > 0)
             {
                 move_selector(selector_r - 1, selector_c);
             }
             break;
 
         case KEY_DOWN:
-            if (selector_r < BOARD_SIZE - 1)
+            if (board_type == BATTLESHIP_BOARD)
+            {
+                move_battleship_selector(1, 0);
+            }
+            else if (selector_r < BOARD_SIZE - 1)
             {
                 move_selector(selector_r + 1, selector_c);
             }
             break;
 
         case KEY_RIGHT:
-            if (selector_c < BOARD_SIZE - 1)
+            if (board_type == BATTLESHIP_BOARD)
+            {
+                move_battleship_selector(0, 1);
+            }
+            else if (selector_c < BOARD_SIZE - 1)
             {
                 move_selector(selector_r, selector_c + 1);
             }
             break;
 
         case KEY_LEFT:
-            if (selector_c > 0)
+            if (board_type == BATTLESHIP_BOARD)
+            {
+                move_battleship_selector(0, -1);
+            }
+            else if (selector_c > 0)
             {
                 move_selector(selector_r, selector_c - 1);
             }

@@ -142,6 +142,13 @@ void draw_selector(int new_r, int new_c)
 
 void move_selector(int new_r, int new_c)
 {
+    // if (board_type == BATTLESHIP_BOARD)
+    // {
+    //     move_battleship_selector(selector_r, selector_c, new_r, new_c);
+    //     selector_r = new_r;
+    //     selector_c = new_c;
+    //     return;
+    // }
     if ((new_r < BOARD_SIZE && new_r >= 0) && (new_c < BOARD_SIZE && new_c >= 0))
     {
         if (board_type == REVERSI)
@@ -165,39 +172,6 @@ void move_selector(int new_r, int new_c)
         selector_r = new_r;
     }
 }
-
-// void draw_reversi_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE])
-// {
-//     int draw_delay = 0;
-//     lcd_solid_rectangle(GAMEBOARD_LIGHT_BLACK, OFFSET_PX, OFFSET_PX, BOARD_PX, BOARD_PX);
-//     for (int r = 0; r < BOARD_SIZE; r++)
-//     {
-//         for (int c = 0; c < BOARD_SIZE; c++)
-//         {
-//             int x = (OFFSET_PX + CELL_SIZE * c) + 2;
-//             int y = (OFFSET_PX + CELL_SIZE * r) + 2;
-//             lcd_solid_rectangle(GAMEBOARD_DARK_GREEN, x, y, SPRITE_SIZE, SPRITE_SIZE);
-//             sleep_ms(draw_delay);
-//         }
-//     }
-//     for (int r = 0; r < BOARD_SIZE; r++)
-//     {
-//         for (int c = 0; c < BOARD_SIZE; c++)
-//         {
-//             if ((*b)[r][c] == EMPTY)
-//                 continue;
-//             else if ((*b)[r][c] == BLACK)
-//             {
-//                 place_piece(&black_disc, r, c);
-//             }
-//             else
-//             {
-//                 place_piece(&white_disc, r, c);
-//             }
-//         }
-//     }
-//     move_selector(selector_r, selector_c);
-// }
 
 void render_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE])
 {
